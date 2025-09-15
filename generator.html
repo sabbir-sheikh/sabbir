@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Prompt Generator - Pixbari</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-magic"></i>
+                        <span>Pixbari</span>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <ul class="nav-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#features">Features</a></li>
+                        <li><a href="index.html#testimonials">Testimonials</a></li>
+                        <li><a href="index.html#faq">FAQ</a></li>
+                        <li><a href="index.html#pricing">Pricing</a></li>
+                        <li><a href="generator.html" class="active">Generate</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-actions">
+                    <a href="/admin" class="admin-link" id="admin-link" style="display: none;">Admin</a>
+                    <a href="index.html" class="cta-nav-button">Back to Home</a>
+                </div>
+                
+                <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Generator Hero Section -->
+    <section class="generator-hero">
+        <div class="container">
+            <div class="generator-hero-content">
+                <h1>AI Prompt Generator</h1>
+                <p>Create powerful, customized prompts for your business in seconds</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="form-section" id="form-section">
+        <div class="container">
+            <div class="form-container">
+                <h2>Tell Us About Your Business</h2>
+                <form id="business-form">
+                    <div class="form-group">
+                        <label for="business-category">Business Category</label>
+                        <select id="business-category" name="businessCategory" required>
+                            <option value="">Select your business category</option>
+                            <option value="E-commerce">E-commerce</option>
+                            <option value="Restaurant">Restaurant</option>
+                            <option value="Service-Based Business">Service-Based Business</option>
+                            <option value="Real Estate">Real Estate</option>
+                            <option value="Consulting">Consulting</option>
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="Education">Education</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Fitness">Fitness</option>
+                            <option value="Beauty & Wellness">Beauty & Wellness</option>
+                            <option value="Financial Services">Financial Services</option>
+                            <option value="Legal Services">Legal Services</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-service-name">Product/Service Name</label>
+                        <input type="text" id="product-service-name" name="productServiceName" placeholder="Enter your product or service name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-service-description">Product/Service Description</label>
+                        <textarea id="product-service-description" name="productServiceDescription" placeholder="Describe your product or service in detail" rows="4" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="target-audience">Target Audience</label>
+                        <input type="text" id="target-audience" name="targetAudience" placeholder="Describe your target customers" required>
+                    </div>
+
+                    <!-- E-commerce Specific Fields -->
+                    <div class="category-fields" id="ecommerce-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="product-price">Product Price Range</label>
+                            <select id="product-price" name="productPrice">
+                                <option value="">Select price range</option>
+                                <option value="Under $25">Under $25</option>
+                                <option value="$25 - $100">$25 - $100</option>
+                                <option value="$100 - $500">$100 - $500</option>
+                                <option value="$500 - $1000">$500 - $1000</option>
+                                <option value="Over $1000">Over $1000</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="sales-channel">Primary Sales Channel</label>
+                            <select id="sales-channel" name="salesChannel">
+                                <option value="">Select sales channel</option>
+                                <option value="Own Website">Own Website</option>
+                                <option value="Amazon">Amazon</option>
+                                <option value="eBay">eBay</option>
+                                <option value="Shopify">Shopify</option>
+                                <option value="Social Media">Social Media</option>
+                                <option value="Multiple Platforms">Multiple Platforms</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Restaurant Specific Fields -->
+                    <div class="category-fields" id="restaurant-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="cuisine-type">Cuisine Type</label>
+                            <input type="text" id="cuisine-type" name="cuisineType" placeholder="e.g., Italian, Asian, American">
+                        </div>
+                        <div class="form-group">
+                            <label for="dining-style">Dining Style</label>
+                            <select id="dining-style" name="diningStyle">
+                                <option value="">Select dining style</option>
+                                <option value="Fast Casual">Fast Casual</option>
+                                <option value="Fine Dining">Fine Dining</option>
+                                <option value="Family Restaurant">Family Restaurant</option>
+                                <option value="Food Truck">Food Truck</option>
+                                <option value="Cafe/Bistro">Cafe/Bistro</option>
+                                <option value="Takeout/Delivery">Takeout/Delivery</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="location-type">Location</label>
+                            <input type="text" id="location-type" name="locationType" placeholder="e.g., Downtown, Suburban, Mall">
+                        </div>
+                    </div>
+
+                    <!-- Service-Based Business Specific Fields -->
+                    <div class="category-fields" id="service-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="service-delivery">Service Delivery Method</label>
+                            <select id="service-delivery" name="serviceDelivery">
+                                <option value="">Select delivery method</option>
+                                <option value="In-Person">In-Person</option>
+                                <option value="Remote/Online">Remote/Online</option>
+                                <option value="Hybrid">Hybrid</option>
+                                <option value="On-Site">On-Site</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="service-duration">Typical Service Duration</label>
+                            <select id="service-duration" name="serviceDuration">
+                                <option value="">Select duration</option>
+                                <option value="1-2 hours">1-2 hours</option>
+                                <option value="Half day">Half day</option>
+                                <option value="Full day">Full day</option>
+                                <option value="Multiple days">Multiple days</option>
+                                <option value="Ongoing">Ongoing</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Real Estate Specific Fields -->
+                    <div class="category-fields" id="realestate-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="property-type">Property Type Focus</label>
+                            <select id="property-type" name="propertyType">
+                                <option value="">Select property type</option>
+                                <option value="Residential">Residential</option>
+                                <option value="Commercial">Commercial</option>
+                                <option value="Luxury Homes">Luxury Homes</option>
+                                <option value="First-Time Buyers">First-Time Buyers</option>
+                                <option value="Investment Properties">Investment Properties</option>
+                                <option value="Rentals">Rentals</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="market-area">Market Area</label>
+                            <input type="text" id="market-area" name="marketArea" placeholder="e.g., Downtown Seattle, Orange County">
+                        </div>
+                    </div>
+
+                    <!-- Consulting Specific Fields -->
+                    <div class="category-fields" id="consulting-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="consulting-expertise">Area of Expertise</label>
+                            <input type="text" id="consulting-expertise" name="consultingExpertise" placeholder="e.g., Digital Marketing, HR, Finance">
+                        </div>
+                        <div class="form-group">
+                            <label for="client-size">Typical Client Size</label>
+                            <select id="client-size" name="clientSize">
+                                <option value="">Select client size</option>
+                                <option value="Startups">Startups</option>
+                                <option value="Small Business">Small Business (1-50 employees)</option>
+                                <option value="Medium Business">Medium Business (51-500 employees)</option>
+                                <option value="Enterprise">Enterprise (500+ employees)</option>
+                                <option value="Non-Profit">Non-Profit</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Healthcare Specific Fields -->
+                    <div class="category-fields" id="healthcare-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="practice-type">Practice Type</label>
+                            <select id="practice-type" name="practiceType">
+                                <option value="">Select practice type</option>
+                                <option value="General Practice">General Practice</option>
+                                <option value="Specialty Clinic">Specialty Clinic</option>
+                                <option value="Dental">Dental</option>
+                                <option value="Mental Health">Mental Health</option>
+                                <option value="Physical Therapy">Physical Therapy</option>
+                                <option value="Alternative Medicine">Alternative Medicine</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="patient-age-group">Primary Patient Age Group</label>
+                            <select id="patient-age-group" name="patientAgeGroup">
+                                <option value="">Select age group</option>
+                                <option value="Pediatric">Pediatric (0-18)</option>
+                                <option value="Young Adults">Young Adults (18-35)</option>
+                                <option value="Adults">Adults (35-65)</option>
+                                <option value="Seniors">Seniors (65+)</option>
+                                <option value="All Ages">All Ages</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Education Specific Fields -->
+                    <div class="category-fields" id="education-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="education-level">Education Level</label>
+                            <select id="education-level" name="educationLevel">
+                                <option value="">Select education level</option>
+                                <option value="K-12">K-12</option>
+                                <option value="Higher Education">Higher Education</option>
+                                <option value="Professional Training">Professional Training</option>
+                                <option value="Online Courses">Online Courses</option>
+                                <option value="Certification Programs">Certification Programs</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="course-duration">Course Duration</label>
+                            <select id="course-duration" name="courseDuration">
+                                <option value="">Select duration</option>
+                                <option value="1-4 weeks">1-4 weeks</option>
+                                <option value="1-3 months">1-3 months</option>
+                                <option value="3-6 months">3-6 months</option>
+                                <option value="6-12 months">6-12 months</option>
+                                <option value="1+ years">1+ years</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Technology Specific Fields -->
+                    <div class="category-fields" id="technology-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="tech-category">Technology Category</label>
+                            <select id="tech-category" name="techCategory">
+                                <option value="">Select category</option>
+                                <option value="Software/SaaS">Software/SaaS</option>
+                                <option value="Mobile App">Mobile App</option>
+                                <option value="Hardware">Hardware</option>
+                                <option value="AI/ML">AI/ML</option>
+                                <option value="Cybersecurity">Cybersecurity</option>
+                                <option value="Cloud Services">Cloud Services</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="deployment-model">Deployment Model</label>
+                            <select id="deployment-model" name="deploymentModel">
+                                <option value="">Select model</option>
+                                <option value="Cloud-based">Cloud-based</option>
+                                <option value="On-premise">On-premise</option>
+                                <option value="Hybrid">Hybrid</option>
+                                <option value="Mobile">Mobile</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Fitness Specific Fields -->
+                    <div class="category-fields" id="fitness-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="fitness-type">Fitness Service Type</label>
+                            <select id="fitness-type" name="fitnessType">
+                                <option value="">Select service type</option>
+                                <option value="Personal Training">Personal Training</option>
+                                <option value="Group Classes">Group Classes</option>
+                                <option value="Gym/Fitness Center">Gym/Fitness Center</option>
+                                <option value="Online Fitness">Online Fitness</option>
+                                <option value="Specialized Training">Specialized Training</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="fitness-level">Target Fitness Level</label>
+                            <select id="fitness-level" name="fitnessLevel">
+                                <option value="">Select fitness level</option>
+                                <option value="Beginner">Beginner</option>
+                                <option value="Intermediate">Intermediate</option>
+                                <option value="Advanced">Advanced</option>
+                                <option value="All Levels">All Levels</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Beauty & Wellness Specific Fields -->
+                    <div class="category-fields" id="beauty-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="beauty-service">Service Category</label>
+                            <select id="beauty-service" name="beautyService">
+                                <option value="">Select service category</option>
+                                <option value="Hair Salon">Hair Salon</option>
+                                <option value="Spa Services">Spa Services</option>
+                                <option value="Skincare">Skincare</option>
+                                <option value="Nail Services">Nail Services</option>
+                                <option value="Wellness/Massage">Wellness/Massage</option>
+                                <option value="Beauty Products">Beauty Products</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="service-environment">Service Environment</label>
+                            <select id="service-environment" name="serviceEnvironment">
+                                <option value="">Select environment</option>
+                                <option value="Salon/Spa">Salon/Spa</option>
+                                <option value="Mobile/In-Home">Mobile/In-Home</option>
+                                <option value="Medical Spa">Medical Spa</option>
+                                <option value="Retail/Products">Retail/Products</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Financial Services Specific Fields -->
+                    <div class="category-fields" id="financial-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="financial-service">Service Type</label>
+                            <select id="financial-service" name="financialService">
+                                <option value="">Select service type</option>
+                                <option value="Financial Planning">Financial Planning</option>
+                                <option value="Investment Management">Investment Management</option>
+                                <option value="Insurance">Insurance</option>
+                                <option value="Tax Services">Tax Services</option>
+                                <option value="Banking">Banking</option>
+                                <option value="Retirement Planning">Retirement Planning</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="client-wealth">Target Client Wealth Level</label>
+                            <select id="client-wealth" name="clientWealth">
+                                <option value="">Select wealth level</option>
+                                <option value="Mass Market">Mass Market</option>
+                                <option value="Affluent">Affluent ($100K-$1M)</option>
+                                <option value="High Net Worth">High Net Worth ($1M+)</option>
+                                <option value="Ultra High Net Worth">Ultra High Net Worth ($10M+)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Legal Services Specific Fields -->
+                    <div class="category-fields" id="legal-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="legal-practice">Practice Area</label>
+                            <select id="legal-practice" name="legalPractice">
+                                <option value="">Select practice area</option>
+                                <option value="Personal Injury">Personal Injury</option>
+                                <option value="Family Law">Family Law</option>
+                                <option value="Business Law">Business Law</option>
+                                <option value="Real Estate Law">Real Estate Law</option>
+                                <option value="Criminal Defense">Criminal Defense</option>
+                                <option value="Estate Planning">Estate Planning</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="client-type">Primary Client Type</label>
+                            <select id="client-type" name="clientType">
+                                <option value="">Select client type</option>
+                                <option value="Individuals">Individuals</option>
+                                <option value="Small Businesses">Small Businesses</option>
+                                <option value="Corporations">Corporations</option>
+                                <option value="Non-Profits">Non-Profits</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-button">
+                        <span class="button-text">Generate Prompts</span>
+                        <div class="loading-spinner" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </div>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Output Section -->
+    <section class="output-section" id="output-section" style="display: none;">
+        <div class="container">
+            <div class="output-container">
+                <h2>Your Generated AI Prompts</h2>
+                <div class="business-info" id="business-info"></div>
+                
+                <!-- Grid Container for Prompts -->
+                <div class="prompts-grid" id="prompts-grid">
+                    <!-- Marketing Prompts -->
+                    <div class="prompt-category" id="marketing-category">
+                        <div class="category-header">
+                            <h3><i class="fas fa-chart-line"></i> Marketing Prompts</h3>
+                            <button class="copy-category-btn" onclick="copyCategoryPrompts('marketing')">
+                                <i class="fas fa-copy"></i> Copy All
+                            </button>
+                        </div>
+                        <div class="prompts-list" id="marketing-prompts"></div>
+                    </div>
+                    
+                    <!-- Sales Prompts -->
+                    <div class="prompt-category" id="sales-category">
+                        <div class="category-header">
+                            <h3><i class="fas fa-dollar-sign"></i> Sales Prompts</h3>
+                            <button class="copy-category-btn" onclick="copyCategoryPrompts('sales')">
+                                <i class="fas fa-copy"></i> Copy All
+                            </button>
+                        </div>
+                        <div class="prompts-list" id="sales-prompts"></div>
+                    </div>
+                    
+                    <!-- Social Media Prompts -->
+                    <div class="prompt-category" id="social-category">
+                        <div class="category-header">
+                            <h3><i class="fas fa-share-alt"></i> Social Media Prompts</h3>
+                            <button class="copy-category-btn" onclick="copyCategoryPrompts('social')">
+                                <i class="fas fa-copy"></i> Copy All
+                            </button>
+                        </div>
+                        <div class="prompts-list" id="social-prompts"></div>
+                    </div>
+                    
+                    <!-- Content Prompts -->
+                    <div class="prompt-category" id="content-category">
+                        <div class="category-header">
+                            <h3><i class="fas fa-edit"></i> Content Prompts</h3>
+                            <button class="copy-category-btn" onclick="copyCategoryPrompts('content')">
+                                <i class="fas fa-copy"></i> Copy All
+                            </button>
+                        </div>
+                        <div class="prompts-list" id="content-prompts"></div>
+                    </div>
+                </div>
+                
+                <div class="output-actions">
+                    <button class="copy-button" onclick="copyAllPrompts()">
+                        <i class="fas fa-copy"></i>
+                        Copy All Prompts
+                    </button>
+                    <button class="generate-new-button" onclick="generateNew()">
+                        <i class="fas fa-plus"></i>
+                        Generate New Prompts
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-magic"></i>
+                        <span>Pixbari</span>
+                    </div>
+                    <p class="footer-description">AI-powered prompt generator helping businesses create compelling marketing, sales, and content prompts instantly.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <ul class="footer-links">
+                        <li><a href="generator.html">Generate Prompts</a></li>
+                        <li><a href="index.html#features">Features</a></li>
+                        <li><a href="index.html#testimonials">Testimonials</a></li>
+                        <li><a href="index.html#faq">FAQ</a></li>
+                        <li><a href="/admin" id="admin-footer-link" style="display: none;">Admin Panel</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Industries</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">E-commerce</a></li>
+                        <li><a href="#">Healthcare</a></li>
+                        <li><a href="#">Technology</a></li>
+                        <li><a href="#">Real Estate</a></li>
+                        <li><a href="#">Education</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Case Studies</a></li>
+                        <li><a href="#">Templates</a></li>
+                        <li><a href="#">API Documentation</a></li>
+                        <li><a href="#">Help Center</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h5>Contact</h5>
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> hello@pixbari.com</p>
+                        <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                        <p><i class="fas fa-map-marker-alt"></i> San Francisco, CA</p>
+                    </div>
+                    <h5>Newsletter</h5>
+                    <form class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Enter your email">
+                        <button type="submit" class="newsletter-btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="container">
+                    <div class="footer-bottom-content">
+                        <p>&copy; 2024 Pixbari. All rights reserved.</p>
+                        <div class="footer-legal">
+                            <a href="#">Privacy Policy</a>
+                            <a href="#">Terms of Service</a>
+                            <a href="#">Cookie Policy</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Check authentication status and show/hide admin link
+        async function checkAuthStatus() {
+            try {
+                const response = await fetch('/admin/api/dashboard', {
+                    method: 'GET',
+                    credentials: 'include'
+                });
+                
+                if (response.ok) {
+                    // User is authenticated, show admin links
+                    const adminLink = document.getElementById('admin-link');
+                    if (adminLink) {
+                        adminLink.style.display = 'inline-block';
+                    }
+                    
+                    const adminFooterLink = document.getElementById('admin-footer-link');
+                    if (adminFooterLink) {
+                        adminFooterLink.style.display = 'list-item';
+                    }
+                }
+            } catch (error) {
+                // Authentication check failed, admin link remains hidden
+                console.log('Not authenticated');
+            }
+        }
+        
+        // Check authentication when page loads
+        document.addEventListener('DOMContentLoaded', checkAuthStatus);
+    </script>
+</body>
+</html>
